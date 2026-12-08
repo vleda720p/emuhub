@@ -33,6 +33,28 @@
       --shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
     }
 
+    body.oled {
+      --bg-color: #000000;
+      --surface-color: rgba(18, 18, 22, 0.9);
+      --surface-solid: #121216;
+      --surface-alt: rgba(28, 28, 34, 0.95);
+      --text-primary: #ffffff;
+      --text-secondary: #8e8e98;
+      --border-color: rgba(255, 255, 255, 0.12);
+      --shadow: 0 10px 26px rgba(0, 0, 0, 0.8);
+    }
+
+    body.theme-famicom {
+      --bg-color: #f3ead8;
+      --surface-color: rgba(250, 244, 232, 0.9);
+      --surface-solid: #faf4e8;
+      --surface-alt: rgba(235, 222, 198, 0.92);
+      --text-primary: #3b1818;
+      --text-secondary: #7c4a3e;
+      --border-color: rgba(139, 30, 30, 0.24);
+      --shadow: 0 8px 22px rgba(74, 20, 20, 0.12);
+    }
+
     /* Temas Animados */
     body.theme-aurora {
       --bg-color: #090d16;
@@ -65,6 +87,39 @@
       --text-secondary: #86efac;
       --border-color: rgba(34, 197, 94, 0.28);
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    body.theme-sunset {
+      --bg-color: #1f0a1d;
+      --surface-color: rgba(45, 16, 38, 0.78);
+      --surface-solid: #2d1026;
+      --surface-alt: rgba(66, 24, 54, 0.86);
+      --text-primary: #fff1f2;
+      --text-secondary: #fda4af;
+      --border-color: rgba(251, 113, 133, 0.28);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    body.theme-ocean {
+      --bg-color: #04151f;
+      --surface-color: rgba(8, 34, 48, 0.78);
+      --surface-solid: #082230;
+      --surface-alt: rgba(14, 52, 72, 0.86);
+      --text-primary: #e0f2fe;
+      --text-secondary: #7dd3fc;
+      --border-color: rgba(56, 189, 248, 0.26);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    body.theme-starfield {
+      --bg-color: #05050a;
+      --surface-color: rgba(18, 18, 28, 0.78);
+      --surface-solid: #12121c;
+      --surface-alt: rgba(28, 28, 44, 0.86);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-color: rgba(148, 163, 184, 0.24);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
     }
 
     body.theme-custom-media {
@@ -150,7 +205,7 @@
       100% { background-position: 0 32px; }
     }
 
-    /* Efeito Particles / Matrix Pulse */
+    /* Efeito Cyber Scan */
     .matrix-bg {
       display: none;
       position: absolute;
@@ -176,7 +231,64 @@
       100% { transform: translateY(24px); }
     }
 
-    /* Wallpaper / GIF / Vídeo Customizado */
+    /* Efeito Sunset Pulse */
+    .sunset-bg {
+      display: none;
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 50% 35%, rgba(251, 146, 60, 0.38), transparent 45%),
+                  radial-gradient(circle at 75% 75%, rgba(225, 29, 72, 0.36), transparent 50%),
+                  linear-gradient(160deg, #1f0a1d, #3b0d2c);
+      animation: sunsetPulse 12s ease-in-out infinite alternate;
+    }
+    body.theme-sunset .sunset-bg { display: block; }
+
+    @keyframes sunsetPulse {
+      0% { transform: scale(1) translateY(0); }
+      100% { transform: scale(1.08) translateY(-4%); }
+    }
+
+    /* Efeito Ocean Waves */
+    .ocean-bg {
+      display: none;
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 30% 60%, rgba(6, 182, 212, 0.32), transparent 50%),
+                  radial-gradient(circle at 75% 30%, rgba(37, 99, 235, 0.34), transparent 50%);
+      animation: oceanFloat 16s ease-in-out infinite alternate;
+    }
+    body.theme-ocean .ocean-bg { display: block; }
+
+    @keyframes oceanFloat {
+      0% { transform: translate(-4%, 3%) rotate(-3deg); }
+      100% { transform: translate(4%, -3%) rotate(4deg); }
+    }
+
+    /* Efeito Starfield */
+    .starfield-bg {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 15% 25%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 35% 75%, #cbd5e1, transparent),
+        radial-gradient(2px 2px at 55% 20%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 75% 65%, #e2e8f0, transparent),
+        radial-gradient(2px 2px at 88% 35%, #fff, transparent),
+        radial-gradient(1px 1px at 25% 55%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 65% 85%, #fff, transparent),
+        radial-gradient(1px 1px at 90% 80%, #cbd5e1, transparent);
+      background-size: 320px 220px;
+      animation: starDrift 22s linear infinite;
+    }
+    body.theme-starfield .starfield-bg { display: block; }
+
+    @keyframes starDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: -320px 220px; }
+    }
+
+    /* Wallpaper / GIF Customizado */
     #custom-bg-media {
       display: none;
       position: absolute;
@@ -188,52 +300,13 @@
     }
     body.theme-custom-media #custom-bg-media { display: block; }
 
-    /* Aviso para girar o iPhone em modo retrato */
-    #rotate-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #141418;
-      color: #fff;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      gap: 16px;
-    }
-
-    @media (orientation: portrait) {
-      #rotate-overlay {
-        display: flex;
-      }
-    }
-
-    .rotate-icon {
-      width: 64px;
-      height: 64px;
-      border: 3px solid var(--accent);
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      animation: tiltPhone 1.8s infinite ease-in-out;
-    }
-
-    @keyframes tiltPhone {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-90deg); }
-    }
-
-    /* Container Principal 19.5:9 (iPhone Moderno Full-Screen) */
+    /* Container Principal 19.5:9 */
     #app {
       position: relative;
       z-index: 1;
       width: 100vw;
       height: 100vh;
-      max-width: 216.67vh; /* Proporção exata 19.5 : 9 */
+      max-width: 216.67vh;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -244,48 +317,25 @@
                max(env(safe-area-inset-left, 26px), 26px);
     }
 
-    /* Top Bar limpa (sem Vimm's Lair, que agora fica na prateleira inferior) */
+    /* Top Bar limpa (sem nome do hub no canto) */
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 40px;
+      height: 36px;
       flex-shrink: 0;
     }
 
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 10px;
-    }
-
-    .hub-badge {
-      background: var(--surface-color);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border-color);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .hub-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
+      gap: 8px;
     }
 
     .status-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-weight: 700;
       font-size: 15px;
     }
@@ -302,7 +352,7 @@
       color: var(--text-secondary);
     }
 
-    /* Prateleira Principal (Home Menu - Apenas Jogos Adicionados pelo Jogador) */
+    /* Prateleira Principal (Apenas Jogos Adicionados pelo Jogador) */
     main {
       flex: 1;
       display: flex;
@@ -449,7 +499,7 @@
       font-weight: 700;
     }
 
-    /* Prateleira Inferior (Dock Circular Estilo Nintendo Switch) */
+    /* Prateleira Inferior (Dock Circular) */
     footer {
       display: flex;
       flex-direction: column;
@@ -462,12 +512,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 13px;
+      flex-wrap: wrap;
     }
 
     .dock-btn {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: var(--surface-color);
       backdrop-filter: blur(12px);
@@ -491,14 +542,14 @@
     }
 
     .dock-btn svg {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       fill: currentColor;
     }
 
     .dock-vimms-text {
       font-weight: 900;
-      font-size: 14px;
+      font-size: 13px;
       letter-spacing: -0.5px;
       color: #eab308;
     }
@@ -725,11 +776,22 @@
       cursor: pointer;
     }
 
+    .secondary-btn {
+      background: var(--surface-solid);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .danger-btn {
       background: #e53935;
       color: #fff;
       border: none;
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 8px;
       font-size: 11px;
       font-weight: 700;
@@ -738,8 +800,8 @@
 
     .theme-card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 9px;
       margin-top: 8px;
       margin-bottom: 14px;
     }
@@ -748,7 +810,7 @@
       background: var(--surface-alt);
       border: 2px solid var(--border-color);
       border-radius: 12px;
-      padding: 10px;
+      padding: 9px 8px;
       text-align: center;
       cursor: pointer;
       font-size: 12px;
@@ -803,10 +865,44 @@
       align-items: center;
       justify-content: space-between;
       background: var(--surface-alt);
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid var(--border-color);
       font-size: 12px;
+      gap: 10px;
+    }
+
+    .manage-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .manage-thumb {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--surface-solid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .manage-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .manage-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .empty-state {
@@ -845,31 +941,23 @@
     <div class="aurora-bg"></div>
     <div class="synthwave-bg"><div class="synthwave-grid"></div></div>
     <div class="matrix-bg"><div class="matrix-scan"></div></div>
+    <div class="sunset-bg"></div>
+    <div class="ocean-bg"></div>
+    <div class="starfield-bg"></div>
     <img id="custom-bg-media" src="" alt="" />
-  </div>
-
-  <!-- Aviso de Rotação -->
-  <div id="rotate-overlay">
-    <div class="rotate-icon">📱</div>
-    <h2>Gire o iPhone para 19.5:9</h2>
-    <p style="color:#aaa;font-size:14px;max-width:290px;">Este hub foi ajustado para a tela widescreen do iPhone em modo paisagem.</p>
   </div>
 
   <div id="toast">Link copiado!</div>
 
   <div id="app">
-    <!-- Barra Superior -->
+    <!-- Barra Superior Minimalista -->
     <header>
       <div class="brand-left">
-        <div class="hub-badge">
-          <span class="hub-dot"></span>
-          <span>SwitchEmu Hub</span>
-        </div>
         <span class="pill-badge" id="item-counter">0 jogos</span>
       </div>
 
       <div class="status-right">
-        <span class="pill-badge" id="theme-indicator">Aurora Animado</span>
+        <span class="pill-badge" id="theme-indicator">Aurora</span>
         <span id="clock">00:00</span>
       </div>
     </header>
@@ -887,8 +975,8 @@
     <!-- Prateleira Inferior (Dock Circular) -->
     <footer>
       <div class="dock">
-        <!-- 1. Botão de Emuladores -->
-        <button class="dock-btn" onclick="openModal('emulators-modal')" title="Emuladores Instalados">
+        <!-- 1. Emuladores -->
+        <button class="dock-btn" onclick="openModal('emulators-modal')" title="Emuladores">
           <svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
         </button>
 
@@ -902,29 +990,34 @@
           <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
         </button>
 
-        <!-- 4. Vimm's Lair -->
-        <button class="dock-btn" onclick="openExternal('https://vimm.net')" title="Vimm's Lair (Safari)">
+        <!-- 4. Música (Spotify ou YouTube Music) -->
+        <button class="dock-btn" id="music-dock-btn" onclick="openMusicApp()" title="Música">
+          <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+        </button>
+
+        <!-- 5. Vimm's Lair -->
+        <button class="dock-btn" onclick="openExternal('https://vimm.net')" title="Vimm's Lair">
           <span class="dock-vimms-text">VL</span>
         </button>
 
-        <!-- 5. RetroAchievements -->
+        <!-- 6. RetroAchievements -->
         <button class="dock-btn" onclick="openExternal('https://retroachievements.org')" title="RetroAchievements">
           <svg viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
         </button>
 
-        <!-- 6. Discord -->
-        <button class="dock-btn" onclick="openDiscord()" title="Abrir Discord">
+        <!-- 7. Discord -->
+        <button class="dock-btn" onclick="openDiscord()" title="Discord">
           <svg viewBox="0 0 24 24"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z"/></svg>
         </button>
 
-        <!-- 7. Configurações & Temas -->
+        <!-- 8. Configurações & Temas -->
         <button class="dock-btn" onclick="openModal('settings-modal')" title="Configurações e Temas">
           <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
         </button>
       </div>
 
       <div class="footer-line">
-        <span>19.5:9 Widescreen • iOS Launcher</span>
+        <span id="music-status-label">Música: YouTube Music</span>
         <div class="controls-hint">
           <span><span class="key-cap">A</span>Abrir Jogo</span>
           <span><span class="key-cap">Y</span>Copiar Link</span>
@@ -933,7 +1026,7 @@
     </footer>
   </div>
 
-  <!-- Modal: Emuladores (Prateleira Inferior) -->
+  <!-- Modal: Emuladores -->
   <div class="modal-backdrop" id="emulators-modal" onclick="closeOnBackdrop(event, 'emulators-modal')">
     <div class="modal-window">
       <div class="modal-header">
@@ -974,7 +1067,7 @@
     </div>
   </div>
 
-  <!-- Modal: Adicionar Jogo na Prateleira Principal -->
+  <!-- Modal: Adicionar Jogo -->
   <div class="modal-backdrop" id="add-modal" onclick="closeOnBackdrop(event, 'add-modal')">
     <div class="modal-window">
       <div class="modal-header">
@@ -1017,7 +1110,33 @@
     </div>
   </div>
 
-  <!-- Modal: Configurações & Temas Animados -->
+  <!-- Modal: Alterar Capa do Jogo -->
+  <div class="modal-backdrop" id="cover-modal" onclick="closeOnBackdrop(event, 'cover-modal')">
+    <div class="modal-window" style="max-width:480px;">
+      <div class="modal-header">
+        <h2 id="cover-modal-title">Alterar Capa do Jogo</h2>
+        <button class="close-btn" onclick="closeModal('cover-modal')">Fechar</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="saveGameCover(event)" class="form-grid">
+          <div class="form-group full">
+            <label>URL da Imagem da Capa</label>
+            <input type="url" id="edit-cover-url" placeholder="https://... (deixe vazio para voltar ao ícone padrão)" />
+          </div>
+          <div class="form-group full">
+            <label>Ou envie uma foto da galeria do iPhone</label>
+            <input type="file" id="edit-cover-file" accept="image/*" onchange="handleCoverFileUpload(event)" />
+          </div>
+          <div class="form-group full" style="flex-direction:row;justify-content:flex-end;gap:8px;margin-top:6px;">
+            <button type="button" class="secondary-btn" onclick="clearGameCover()">Remover Capa</button>
+            <button type="submit" class="primary-btn">Salvar Capa</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Configurações & Temas -->
   <div class="modal-backdrop" id="settings-modal" onclick="closeOnBackdrop(event, 'settings-modal')">
     <div class="modal-window">
       <div class="modal-header">
@@ -1025,20 +1144,38 @@
         <button class="close-btn" onclick="closeModal('settings-modal')">Fechar</button>
       </div>
       <div class="modal-body">
-        <strong>Escolha o Tema (Estático ou Animado)</strong>
+        <!-- App de Música -->
+        <div class="theme-row">
+          <div>
+            <strong>App de Música (Botão da Prateleira)</strong>
+            <div style="font-size:11px;color:var(--text-secondary);">Escolha qual player abre ao tocar no ícone de música</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="filter-chip" id="music-opt-ytm" onclick="setMusicProvider('ytm')">YouTube Music</button>
+            <button type="button" class="filter-chip" id="music-opt-spotify" onclick="setMusicProvider('spotify')">Spotify</button>
+          </div>
+        </div>
+
+        <!-- Temas Estáticos e Animados -->
+        <strong>Temas (Estáticos & Animados)</strong>
         <div class="theme-card-grid" id="theme-options">
           <div class="theme-option" data-theme="light" onclick="setTheme('light')">☀️ Claro</div>
           <div class="theme-option" data-theme="dark" onclick="setTheme('dark')">🌙 Escuro</div>
-          <div class="theme-option" data-theme="theme-aurora" onclick="setTheme('theme-aurora')">🌌 Aurora (Animado)</div>
+          <div class="theme-option" data-theme="oled" onclick="setTheme('oled')">🖤 OLED Preto</div>
+          <div class="theme-option" data-theme="theme-famicom" onclick="setTheme('theme-famicom')">🕹️ Famicom Retrô</div>
+          <div class="theme-option" data-theme="theme-aurora" onclick="setTheme('theme-aurora')">🌌 Aurora (Anim.)</div>
           <div class="theme-option" data-theme="theme-synthwave" onclick="setTheme('theme-synthwave')">🌆 Synthwave 3D</div>
           <div class="theme-option" data-theme="theme-matrix" onclick="setTheme('theme-matrix')">🟩 Cyber Scan</div>
+          <div class="theme-option" data-theme="theme-sunset" onclick="setTheme('theme-sunset')">🌇 Sunset Pulse</div>
+          <div class="theme-option" data-theme="theme-ocean" onclick="setTheme('theme-ocean')">🌊 Deep Ocean</div>
+          <div class="theme-option" data-theme="theme-starfield" onclick="setTheme('theme-starfield')">✨ Espaço Estrelado</div>
           <div class="theme-option" data-theme="theme-custom-media" onclick="setTheme('theme-custom-media')">🎞️ GIF / Imagem URL</div>
         </div>
 
-        <div class="theme-row" id="custom-bg-row">
+        <div class="theme-row">
           <div style="flex:1;">
             <strong>Fundo Animado Customizado (URL de GIF ou Imagem)</strong>
-            <div style="font-size:11px;color:var(--text-secondary);margin-bottom:6px;">Cole o link direto de um GIF ou wallpaper para usar de fundo animado</div>
+            <div style="font-size:11px;color:var(--text-secondary);margin-bottom:6px;">Cole o link direto de um GIF ou wallpaper para usar de fundo</div>
             <div style="display:flex;gap:8px;">
               <input type="url" id="custom-bg-input" placeholder="https://media.giphy.com/media/.../giphy.gif" style="flex:1;" />
               <button class="primary-btn" onclick="saveCustomBg()">Aplicar</button>
@@ -1055,7 +1192,7 @@
         </div>
 
         <div style="margin-top:14px;">
-          <strong>Gerenciar Jogos da Prateleira</strong>
+          <strong>Gerenciar Jogos (Alterar Capa ou Remover)</strong>
           <div class="manage-list" id="manage-list"></div>
         </div>
       </div>
@@ -1075,9 +1212,14 @@
     const THEME_LABELS = {
       "light": "Claro",
       "dark": "Escuro",
-      "theme-aurora": "Aurora Animado",
+      "oled": "OLED Preto",
+      "theme-famicom": "Famicom Retrô",
+      "theme-aurora": "Aurora",
       "theme-synthwave": "Synthwave 3D",
       "theme-matrix": "Cyber Scan",
+      "theme-sunset": "Sunset Pulse",
+      "theme-ocean": "Deep Ocean",
+      "theme-starfield": "Espaço Estrelado",
       "theme-custom-media": "Fundo GIF/URL"
     };
 
@@ -1087,22 +1229,23 @@
       { id: "emu-3", name: "RetroArch", url: "retroarch://", emoji: "👾" }
     ];
 
-    // Prateleira principal começa limpa (somente jogos adicionados pelo jogador)
     let games = JSON.parse(localStorage.getItem("switchemu_games_v2")) || [];
     let emulators = JSON.parse(localStorage.getItem("switchemu_emus_v2")) || DEFAULT_EMULATORS;
-    let settings = JSON.parse(localStorage.getItem("switchemu_settings_v2")) || {
+    let settings = JSON.parse(localStorage.getItem("switchemu_settings_v3")) || {
       theme: "theme-aurora",
       accent: "#0ab9e6",
-      customBgUrl: ""
+      customBgUrl: "",
+      musicProvider: "ytm"
     };
 
     let selectedIndex = 0;
     let currentFilter = "TODOS";
+    let editingCoverIndex = null;
 
     function saveState() {
       localStorage.setItem("switchemu_games_v2", JSON.stringify(games));
       localStorage.setItem("switchemu_emus_v2", JSON.stringify(emulators));
-      localStorage.setItem("switchemu_settings_v2", JSON.stringify(settings));
+      localStorage.setItem("switchemu_settings_v3", JSON.stringify(settings));
     }
 
     function applyTheme() {
@@ -1127,7 +1270,36 @@
       });
 
       document.getElementById("custom-bg-input").value = settings.customBgUrl || "";
+
+      // Atualiza estado do app de música
+      const isSpotify = settings.musicProvider === "spotify";
+      document.getElementById("music-opt-ytm").classList.toggle("active", !isSpotify);
+      document.getElementById("music-opt-spotify").classList.toggle("active", isSpotify);
+      document.getElementById("music-status-label").textContent = "Música: " + (isSpotify ? "Spotify" : "YouTube Music");
+      document.getElementById("music-dock-btn").title = isSpotify ? "Abrir Spotify" : "Abrir YouTube Music";
+
       renderSwatches();
+    }
+
+    function setMusicProvider(provider) {
+      settings.musicProvider = provider;
+      saveState();
+      applyTheme();
+      showToast("Player definido: " + (provider === "spotify" ? "Spotify" : "YouTube Music"));
+    }
+
+    function openMusicApp() {
+      if (settings.musicProvider === "spotify") {
+        window.location.href = "spotify://";
+        setTimeout(() => {
+          window.open("https://open.spotify.com", "_blank", "noopener,noreferrer");
+        }, 650);
+      } else {
+        window.location.href = "youtubemusic://";
+        setTimeout(() => {
+          window.open("https://music.youtube.com", "_blank", "noopener,noreferrer");
+        }, 650);
+      }
     }
 
     function setTheme(themeName) {
@@ -1241,7 +1413,6 @@
         track.appendChild(card);
       });
 
-      // Slot "+" para o jogador adicionar seus jogos
       const addCard = document.createElement("div");
       addCard.className = "tile tile-add" + (games.length === 0 ? " selected" : "");
       addCard.innerHTML = `<span>+</span><p>Adicionar Jogo</p>`;
@@ -1259,7 +1430,7 @@
     function renderEmulators() {
       const grid = document.getElementById("emulators-grid");
       grid.innerHTML = "";
-      emulators.forEach((emu, idx) => {
+      emulators.forEach((emu) => {
         const card = document.createElement("div");
         card.className = "lib-card";
         card.innerHTML = `
@@ -1345,14 +1516,83 @@
         const row = document.createElement("div");
         row.className = "manage-item";
         row.innerHTML = `
-          <div>
-            <strong>${game.name}</strong> <span style="color:var(--text-secondary);font-size:11px;">(${game.console})</span>
-            <div style="font-size:11px;color:var(--text-secondary);">${game.url}</div>
+          <div class="manage-item-left">
+            <div class="manage-thumb">
+              ${game.cover ? `<img src="${game.cover}" alt="">` : (game.emoji || "🎮")}
+            </div>
+            <div style="min-width:0;">
+              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${game.name} <span style="color:var(--text-secondary);font-size:11px;">(${game.console})</span></div>
+              <div style="font-size:11px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${game.url}</div>
+            </div>
           </div>
-          <button class="danger-btn" onclick="deleteGame(${idx})">Remover</button>
+          <div class="manage-actions">
+            <button type="button" class="secondary-btn" onclick="openCoverEditor(${idx})">Alterar Capa</button>
+            <button type="button" class="danger-btn" onclick="deleteGame(${idx})">Remover</button>
+          </div>
         `;
         list.appendChild(row);
       });
+    }
+
+    function openCoverEditor(idx) {
+      editingCoverIndex = idx;
+      const game = games[idx];
+      if (!game) return;
+      document.getElementById("cover-modal-title").textContent = "Capa: " + game.name;
+      document.getElementById("edit-cover-url").value = game.cover && !game.cover.startsWith("data:") ? game.cover : "";
+      document.getElementById("edit-cover-file").value = "";
+      document.getElementById("cover-modal").classList.add("open");
+    }
+
+    function handleCoverFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxSide = 360;
+          let w = img.width;
+          let h = img.height;
+          if (w > h) {
+            if (w > maxSide) { h *= maxSide / w; w = maxSide; }
+          } else {
+            if (h > maxSide) { w *= maxSide / h; h = maxSide; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+          document.getElementById("edit-cover-url").value = dataUrl;
+          showToast("Imagem carregada! Clique em Salvar Capa.");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveGameCover(e) {
+      e.preventDefault();
+      if (editingCoverIndex === null || !games[editingCoverIndex]) return;
+      const newCover = document.getElementById("edit-cover-url").value.trim();
+      games[editingCoverIndex].cover = newCover;
+      saveState();
+      renderCarousel();
+      renderManageList();
+      closeModal("cover-modal");
+      showToast("Capa atualizada!");
+    }
+
+    function clearGameCover() {
+      if (editingCoverIndex === null || !games[editingCoverIndex]) return;
+      games[editingCoverIndex].cover = "";
+      saveState();
+      renderCarousel();
+      renderManageList();
+      closeModal("cover-modal");
+      showToast("Capa removida!");
     }
 
     function handleAddGame(e) {
