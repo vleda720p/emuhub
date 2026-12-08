@@ -11,24 +11,71 @@
   <style>
     :root {
       --bg-color: #ebebeb;
-      --surface-color: #ffffff;
-      --surface-alt: #f5f5f5;
-      --text-primary: #2d2d2d;
-      --text-secondary: #6e6e6e;
-      --border-color: #d6d6d6;
+      --surface-color: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-alt: rgba(240, 240, 240, 0.92);
+      --text-primary: #1f1f1f;
+      --text-secondary: #5c5c5c;
+      --border-color: rgba(0, 0, 0, 0.14);
       --accent: #0ab9e6;
       --accent-glow: rgba(10, 185, 230, 0.45);
-      --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      --shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
     }
 
     body.dark {
-      --bg-color: #1f1f1f;
-      --surface-color: #2c2c2c;
-      --surface-alt: #363636;
-      --text-primary: #f2f2f2;
-      --text-secondary: #a0a0a0;
-      --border-color: #444444;
-      --shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      --bg-color: #18181b;
+      --surface-color: rgba(40, 40, 46, 0.86);
+      --surface-solid: #28282e;
+      --surface-alt: rgba(54, 54, 62, 0.92);
+      --text-primary: #f4f4f6;
+      --text-secondary: #a1a1aa;
+      --border-color: rgba(255, 255, 255, 0.14);
+      --shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Temas Animados */
+    body.theme-aurora {
+      --bg-color: #090d16;
+      --surface-color: rgba(17, 25, 40, 0.76);
+      --surface-solid: #111928;
+      --surface-alt: rgba(28, 38, 58, 0.85);
+      --text-primary: #f0f6fc;
+      --text-secondary: #94a3b8;
+      --border-color: rgba(56, 189, 248, 0.25);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    body.theme-synthwave {
+      --bg-color: #140824;
+      --surface-color: rgba(34, 14, 58, 0.78);
+      --surface-solid: #220e3a;
+      --surface-alt: rgba(50, 20, 82, 0.85);
+      --text-primary: #fdf4ff;
+      --text-secondary: #d8b4fe;
+      --border-color: rgba(232, 121, 249, 0.28);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    body.theme-matrix {
+      --bg-color: #040d07;
+      --surface-color: rgba(10, 26, 15, 0.8);
+      --surface-solid: #0a1a0f;
+      --surface-alt: rgba(16, 40, 24, 0.88);
+      --text-primary: #dcfce7;
+      --text-secondary: #86efac;
+      --border-color: rgba(34, 197, 94, 0.28);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    body.theme-custom-media {
+      --bg-color: #0f0f12;
+      --surface-color: rgba(24, 24, 30, 0.74);
+      --surface-solid: #18181e;
+      --surface-alt: rgba(38, 38, 46, 0.85);
+      --text-primary: #ffffff;
+      --text-secondary: #d4d4d8;
+      --border-color: rgba(255, 255, 255, 0.22);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
     }
 
     * {
@@ -46,8 +93,100 @@
       background-color: var(--bg-color);
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
+
+    /* Camada de Fundo Animado */
+    #bg-canvas-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* Efeito Aurora */
+    .aurora-bg {
+      display: none;
+      position: absolute;
+      inset: -50%;
+      background: radial-gradient(circle at 20% 30%, rgba(14, 165, 233, 0.35), transparent 45%),
+                  radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.35), transparent 45%),
+                  radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.25), transparent 50%);
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+    }
+    body.theme-aurora .aurora-bg { display: block; }
+
+    @keyframes auroraDrift {
+      0% { transform: translate(-6%, -4%) rotate(0deg) scale(1); }
+      50% { transform: translate(5%, 6%) rotate(8deg) scale(1.08); }
+      100% { transform: translate(-3%, 4%) rotate(-6deg) scale(1.02); }
+    }
+
+    /* Efeito Synthwave Grid */
+    .synthwave-bg {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #0f051d 0%, #240b36 55%, #4a1259 100%);
+    }
+    .synthwave-grid {
+      position: absolute;
+      bottom: -20%;
+      left: -25%;
+      width: 150%;
+      height: 65%;
+      background-image:
+        linear-gradient(to right, rgba(236, 72, 153, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(236, 72, 153, 0.35) 1px, transparent 1px);
+      background-size: 44px 32px;
+      transform: perspective(360px) rotateX(62deg);
+      animation: gridScroll 3s linear infinite;
+    }
+    body.theme-synthwave .synthwave-bg { display: block; }
+
+    @keyframes gridScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 32px; }
+    }
+
+    /* Efeito Particles / Matrix Pulse */
+    .matrix-bg {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.16), transparent 70%);
+    }
+    .matrix-scan {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(34, 197, 94, 0.05) 0px,
+        rgba(34, 197, 94, 0.05) 2px,
+        transparent 2px,
+        transparent 6px
+      );
+      animation: scanMove 6s linear infinite;
+    }
+    body.theme-matrix .matrix-bg { display: block; }
+
+    @keyframes scanMove {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(24px); }
+    }
+
+    /* Wallpaper / GIF / Vídeo Customizado */
+    #custom-bg-media {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.68);
+    }
+    body.theme-custom-media #custom-bg-media { display: block; }
 
     /* Aviso para girar o iPhone em modo retrato */
     #rotate-overlay {
@@ -55,7 +194,7 @@
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: #181818;
+      background: #141418;
       color: #fff;
       flex-direction: column;
       align-items: center;
@@ -79,6 +218,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 28px;
       animation: tiltPhone 1.8s infinite ease-in-out;
     }
 
@@ -87,117 +227,111 @@
       50% { transform: rotate(-90deg); }
     }
 
-    /* Container Principal 16:9 Adaptativo */
+    /* Container Principal 19.5:9 (iPhone Moderno Full-Screen) */
     #app {
+      position: relative;
+      z-index: 1;
       width: 100vw;
       height: 100vh;
+      max-width: 216.67vh; /* Proporção exata 19.5 : 9 */
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: env(safe-area-inset-top, 14px) max(env(safe-area-inset-right, 28px), 28px) env(safe-area-inset-bottom, 14px) max(env(safe-area-inset-left, 28px), 28px);
-      max-width: 177.78vh;
-      margin: 0 auto;
+      padding: max(env(safe-area-inset-top, 10px), 10px)
+               max(env(safe-area-inset-right, 26px), 26px)
+               max(env(safe-area-inset-bottom, 10px), 10px)
+               max(env(safe-area-inset-left, 26px), 26px);
     }
 
-    /* Top Bar */
+    /* Top Bar limpa (sem Vimm's Lair, que agora fica na prateleira inferior) */
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 54px;
+      height: 40px;
       flex-shrink: 0;
     }
 
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 14px;
-    }
-
-    .vimms-btn {
-      display: flex;
-      align-items: center;
       gap: 10px;
+    }
+
+    .hub-badge {
       background: var(--surface-color);
-      border: 2px solid var(--border-color);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      padding: 5px 12px;
       border-radius: 999px;
-      padding: 6px 14px 6px 8px;
-      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text-primary);
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-
-    .vimms-btn:active {
-      transform: scale(0.95);
-    }
-
-    .vimms-logo {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #2b5876, #4e4376);
-      color: #ffd54f;
-      font-weight: 900;
-      font-size: 16px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      letter-spacing: -0.5px;
+      gap: 7px;
     }
 
-    .vimms-label {
-      font-size: 13px;
-      font-weight: 700;
+    .hub-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
     }
 
     .status-right {
       display: flex;
       align-items: center;
-      gap: 16px;
-      font-weight: 600;
-      font-size: 16px;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 15px;
     }
 
     .pill-badge {
       background: var(--surface-color);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border-color);
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
+      font-weight: 600;
       color: var(--text-secondary);
     }
 
-    /* Main Carousel (Home Menu) */
+    /* Prateleira Principal (Home Menu - Apenas Jogos Adicionados pelo Jogador) */
     main {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
       min-height: 0;
-      position: relative;
     }
 
     .active-title-bar {
-      height: 34px;
+      height: 30px;
       display: flex;
       align-items: center;
       gap: 10px;
-      padding-left: 12px;
-      margin-bottom: 8px;
+      padding-left: 10px;
+      margin-bottom: 6px;
     }
 
     .active-title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--accent);
+      text-shadow: 0 1px 8px rgba(0,0,0,0.2);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .active-console-tag {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
       padding: 3px 8px;
@@ -210,9 +344,9 @@
     .carousel-track {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       overflow-x: auto;
-      padding: 14px 12px;
+      padding: 12px 10px;
       scroll-behavior: smooth;
       scrollbar-width: none;
     }
@@ -222,10 +356,12 @@
     }
 
     .tile {
-      flex: 0 0 165px;
-      height: 165px;
+      flex: 0 0 152px;
+      height: 152px;
       border-radius: 14px;
       background: var(--surface-color);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       position: relative;
       cursor: pointer;
       box-shadow: var(--shadow);
@@ -263,18 +399,18 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 10px;
       text-align: center;
       background: linear-gradient(145deg, var(--surface-color), var(--surface-alt));
     }
 
     .tile-icon-emoji {
-      font-size: 42px;
-      margin-bottom: 8px;
+      font-size: 38px;
+      margin-bottom: 6px;
     }
 
     .tile-name-fallback {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       line-height: 1.2;
       display: -webkit-box;
@@ -285,41 +421,40 @@
 
     .tile-badge {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 7px;
+      right: 7px;
       background: rgba(0, 0, 0, 0.72);
       color: #fff;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 800;
       padding: 2px 6px;
       border-radius: 5px;
-      backdrop-filter: blur(4px);
     }
 
     .tile-add {
       border: 2px dashed var(--border-color);
-      background: transparent;
-      box-shadow: none;
+      background: var(--surface-color);
       color: var(--text-secondary);
-      gap: 6px;
+      gap: 4px;
     }
 
     .tile-add span {
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 300;
+      color: var(--accent);
     }
 
     .tile-add p {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
     }
 
-    /* Bottom Dock (Switch Style) */
+    /* Prateleira Inferior (Dock Circular Estilo Nintendo Switch) */
     footer {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -327,14 +462,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 14px;
     }
 
     .dock-btn {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: var(--surface-color);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 2px solid var(--border-color);
       color: var(--text-primary);
       display: flex;
@@ -344,6 +481,7 @@
       box-shadow: var(--shadow);
       transition: transform 0.15s ease, border-color 0.2s ease, color 0.2s ease;
       position: relative;
+      text-decoration: none;
     }
 
     .dock-btn:active, .dock-btn:hover {
@@ -353,25 +491,32 @@
     }
 
     .dock-btn svg {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       fill: currentColor;
+    }
+
+    .dock-vimms-text {
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: -0.5px;
+      color: #eab308;
     }
 
     .footer-line {
       width: 100%;
       border-top: 1px solid var(--border-color);
-      padding-top: 6px;
+      padding-top: 5px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-secondary);
     }
 
     .controls-hint {
       display: flex;
-      gap: 14px;
+      gap: 12px;
     }
 
     .key-cap {
@@ -381,24 +526,25 @@
       background: var(--text-primary);
       color: var(--bg-color);
       border-radius: 50%;
-      width: 18px;
-      height: 18px;
-      font-size: 10px;
+      width: 16px;
+      height: 16px;
+      font-size: 9px;
       font-weight: 800;
       margin-right: 4px;
     }
 
-    /* Modais (Biblioteca, Adicionar, Configurações) */
+    /* Modais */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 100;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
     }
 
     .modal-backdrop.open {
@@ -406,21 +552,21 @@
     }
 
     .modal-window {
-      background: var(--bg-color);
+      background: var(--surface-solid);
       border: 2px solid var(--border-color);
       border-radius: 18px;
       width: 100%;
-      max-width: 760px;
+      max-width: 740px;
       max-height: 86vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
 
     .modal-header {
-      padding: 14px 20px;
-      background: var(--surface-color);
+      padding: 12px 18px;
+      background: var(--surface-alt);
       border-bottom: 1px solid var(--border-color);
       display: flex;
       align-items: center;
@@ -428,28 +574,28 @@
     }
 
     .modal-header h2 {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
     }
 
     .close-btn {
-      background: var(--surface-alt);
+      background: var(--surface-solid);
       border: 1px solid var(--border-color);
       color: var(--text-primary);
       border-radius: 999px;
       padding: 5px 14px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .modal-body {
-      padding: 18px 20px;
+      padding: 16px 18px;
       overflow-y: auto;
       flex: 1;
     }
 
-    /* Biblioteca Grid */
+    /* Biblioteca & Emuladores Grid */
     .filter-bar {
       display: flex;
       gap: 8px;
@@ -461,7 +607,7 @@
       padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid var(--border-color);
-      background: var(--surface-color);
+      background: var(--surface-alt);
       color: var(--text-primary);
       font-size: 12px;
       font-weight: 600;
@@ -477,11 +623,11 @@
     .library-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
 
     .lib-card {
-      background: var(--surface-color);
+      background: var(--surface-alt);
       border-radius: 12px;
       overflow: hidden;
       border: 2px solid transparent;
@@ -489,15 +635,17 @@
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.2s ease;
     }
 
-    .lib-card:hover {
+    .lib-card:hover, .lib-card:active {
       border-color: var(--accent);
+      transform: scale(1.03);
     }
 
     .lib-thumb {
       aspect-ratio: 1 / 1;
-      background: var(--surface-alt);
+      background: var(--surface-solid);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -553,7 +701,7 @@
     }
 
     input, select {
-      background: var(--surface-color);
+      background: var(--surface-alt);
       border: 1px solid var(--border-color);
       color: var(--text-primary);
       padding: 9px 12px;
@@ -570,9 +718,9 @@
       background: var(--accent);
       color: #fff;
       border: none;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -581,32 +729,58 @@
       background: #e53935;
       color: #fff;
       border: none;
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-radius: 8px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
 
+    .theme-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+      margin-bottom: 14px;
+    }
+
+    .theme-option {
+      background: var(--surface-alt);
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .theme-option.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     .theme-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--surface-color);
-      padding: 12px 16px;
+      background: var(--surface-alt);
+      padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--border-color);
       margin-bottom: 12px;
+      gap: 12px;
     }
 
     .swatches {
       display: flex;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .swatch {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: 3px solid transparent;
       cursor: pointer;
@@ -621,31 +795,38 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .manage-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--surface-color);
+      background: var(--surface-alt);
       padding: 8px 12px;
       border-radius: 10px;
       border: 1px solid var(--border-color);
+      font-size: 12px;
+    }
+
+    .empty-state {
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--text-secondary);
       font-size: 13px;
     }
 
     /* Toast */
     #toast {
       position: fixed;
-      top: 18px;
+      top: 14px;
       left: 50%;
       transform: translateX(-50%) translateY(-80px);
       background: #111;
       color: #fff;
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       border: 1px solid var(--accent);
       z-index: 200;
@@ -658,12 +839,20 @@
     }
   </style>
 </head>
-<body>
+<body class="theme-aurora">
+  <!-- Camada de Temas Animados -->
+  <div id="bg-canvas-layer">
+    <div class="aurora-bg"></div>
+    <div class="synthwave-bg"><div class="synthwave-grid"></div></div>
+    <div class="matrix-bg"><div class="matrix-scan"></div></div>
+    <img id="custom-bg-media" src="" alt="" />
+  </div>
+
   <!-- Aviso de Rotação -->
   <div id="rotate-overlay">
     <div class="rotate-icon">📱</div>
-    <h2>Gire o iPhone para 16:9</h2>
-    <p style="color:#aaa;font-size:14px;max-width:280px;">Este hub foi projetado para rodar em modo paisagem estilo Nintendo Switch.</p>
+    <h2>Gire o iPhone para 19.5:9</h2>
+    <p style="color:#aaa;font-size:14px;max-width:290px;">Este hub foi ajustado para a tela widescreen do iPhone em modo paisagem.</p>
   </div>
 
   <div id="toast">Link copiado!</div>
@@ -672,73 +861,110 @@
     <!-- Barra Superior -->
     <header>
       <div class="brand-left">
-        <a href="https://vimm.net" target="_blank" rel="noopener noreferrer" class="vimms-btn" title="Abrir Vimm's Lair no Safari">
-          <div class="vimms-logo">VL</div>
-          <span class="vimms-label">Vimm's Lair</span>
-        </a>
-        <span class="pill-badge" id="item-counter">0 itens</span>
+        <div class="hub-badge">
+          <span class="hub-dot"></span>
+          <span>SwitchEmu Hub</span>
+        </div>
+        <span class="pill-badge" id="item-counter">0 jogos</span>
       </div>
 
       <div class="status-right">
-        <span class="pill-badge" id="theme-indicator">Light Mode</span>
+        <span class="pill-badge" id="theme-indicator">Aurora Animado</span>
         <span id="clock">00:00</span>
       </div>
     </header>
 
-    <!-- Home Menu (Carrossel Horizontal) -->
+    <!-- Prateleira Principal (Apenas Jogos Adicionados pelo Jogador) -->
     <main>
       <div class="active-title-bar">
-        <span class="active-title" id="active-title">Selecione um jogo ou emulador</span>
-        <span class="active-console-tag" id="active-console">HUB</span>
+        <span class="active-title" id="active-title">Adicione seu primeiro jogo no +</span>
+        <span class="active-console-tag" id="active-console">PRATELEIRA</span>
       </div>
 
       <div class="carousel-track" id="carousel"></div>
     </main>
 
-    <!-- Dock Inferior -->
+    <!-- Prateleira Inferior (Dock Circular) -->
     <footer>
       <div class="dock">
-        <!-- Biblioteca -->
+        <!-- 1. Botão de Emuladores -->
+        <button class="dock-btn" onclick="openModal('emulators-modal')" title="Emuladores Instalados">
+          <svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        </button>
+
+        <!-- 2. Biblioteca de Jogos -->
         <button class="dock-btn" onclick="openModal('library-modal')" title="Biblioteca Completa">
           <svg viewBox="0 0 24 24"><path d="M4 6h4v4H4V6zm6 0h4v4h-4V6zm6 0h4v4h-4V6zM4 12h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/></svg>
         </button>
 
-        <!-- Adicionar Jogo / Emulador -->
-        <button class="dock-btn" onclick="openModal('add-modal')" title="Adicionar ROM ou Emulador">
+        <!-- 3. Adicionar Jogo -->
+        <button class="dock-btn" onclick="openModal('add-modal')" title="Adicionar Jogo">
           <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
         </button>
 
-        <!-- RetroAchievements -->
+        <!-- 4. Vimm's Lair -->
+        <button class="dock-btn" onclick="openExternal('https://vimm.net')" title="Vimm's Lair (Safari)">
+          <span class="dock-vimms-text">VL</span>
+        </button>
+
+        <!-- 5. RetroAchievements -->
         <button class="dock-btn" onclick="openExternal('https://retroachievements.org')" title="RetroAchievements">
           <svg viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
         </button>
 
-        <!-- Discord -->
+        <!-- 6. Discord -->
         <button class="dock-btn" onclick="openDiscord()" title="Abrir Discord">
           <svg viewBox="0 0 24 24"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z"/></svg>
         </button>
 
-        <!-- Configurações -->
-        <button class="dock-btn" onclick="openModal('settings-modal')" title="Configurações e Tema">
+        <!-- 7. Configurações & Temas -->
+        <button class="dock-btn" onclick="openModal('settings-modal')" title="Configurações e Temas">
           <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
         </button>
       </div>
 
       <div class="footer-line">
-        <span>SwitchEmu Hub • iOS Launcher</span>
+        <span>19.5:9 Widescreen • iOS Launcher</span>
         <div class="controls-hint">
-          <span><span class="key-cap">A</span>Iniciar / Abrir Link</span>
+          <span><span class="key-cap">A</span>Abrir Jogo</span>
           <span><span class="key-cap">Y</span>Copiar Link</span>
         </div>
       </div>
     </footer>
   </div>
 
+  <!-- Modal: Emuladores (Prateleira Inferior) -->
+  <div class="modal-backdrop" id="emulators-modal" onclick="closeOnBackdrop(event, 'emulators-modal')">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2>Emuladores</h2>
+        <button class="close-btn" onclick="closeModal('emulators-modal')">Fechar</button>
+      </div>
+      <div class="modal-body">
+        <div class="library-grid" id="emulators-grid"></div>
+
+        <form onsubmit="handleAddEmulator(event)" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-color);" class="form-grid">
+          <div class="form-group">
+            <label>Adicionar outro emulador</label>
+            <input type="text" id="emu-name" placeholder="Ex: PPSSPP ou Provenance" required />
+          </div>
+          <div class="form-group">
+            <label>URL Scheme</label>
+            <input type="text" id="emu-url" placeholder="Ex: ppsspp://" required />
+          </div>
+          <div class="form-group full" style="flex-direction:row;justify-content:flex-end;">
+            <button type="submit" class="primary-btn">Adicionar Emulador</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal: Biblioteca Completa -->
   <div class="modal-backdrop" id="library-modal" onclick="closeOnBackdrop(event, 'library-modal')">
     <div class="modal-window">
       <div class="modal-header">
-        <h2>Biblioteca Completa</h2>
+        <h2>Biblioteca de Jogos</h2>
         <button class="close-btn" onclick="closeModal('library-modal')">Fechar</button>
       </div>
       <div class="modal-body">
@@ -748,81 +974,89 @@
     </div>
   </div>
 
-  <!-- Modal: Adicionar Jogo / Emulador -->
+  <!-- Modal: Adicionar Jogo na Prateleira Principal -->
   <div class="modal-backdrop" id="add-modal" onclick="closeOnBackdrop(event, 'add-modal')">
     <div class="modal-window">
       <div class="modal-header">
-        <h2>Adicionar Emulador ou ROM</h2>
+        <h2>Adicionar Jogo à Prateleira</h2>
         <button class="close-btn" onclick="closeModal('add-modal')">Fechar</button>
       </div>
       <div class="modal-body">
-        <form id="add-form" class="form-grid" onsubmit="handleAddItem(event)">
+        <form id="add-form" class="form-grid" onsubmit="handleAddGame(event)">
           <div class="form-group">
-            <label>Nome do Jogo ou Emulador *</label>
-            <input type="text" id="item-name" placeholder="Ex: Gran Turismo 4 ou Manic EMU" required />
+            <label>Nome do Jogo *</label>
+            <input type="text" id="game-name" placeholder="Ex: Marvel vs. Capcom 2" required />
           </div>
           <div class="form-group">
-            <label>Plataforma / Tipo *</label>
-            <select id="item-console">
-              <option value="EMULATOR">Emulador</option>
+            <label>Console *</label>
+            <select id="game-console">
+              <option value="PSP">PSP</option>
               <option value="PS1">PlayStation 1</option>
               <option value="PS2">PlayStation 2</option>
-              <option value="PSP">PSP</option>
               <option value="N64">Nintendo 64</option>
               <option value="NDS">Nintendo DS</option>
               <option value="3DS">Nintendo 3DS</option>
               <option value="GBA">Game Boy Advance</option>
               <option value="SNES">Super Nintendo</option>
+              <option value="ARCADE">Arcade</option>
             </select>
           </div>
           <div class="form-group full">
-            <label>Link de Inicialização (URL Scheme ou Atalho) *</label>
-            <input type="text" id="item-url" placeholder="Ex: delta:// ou shortcuts://run-shortcut?name=MeuJogo" required />
+            <label>Link de Inicialização (Atalho ou URL Scheme) *</label>
+            <input type="text" id="game-url" placeholder="Ex: shortcuts://run-shortcut?name=MvC2 ou manicemu://" required />
           </div>
           <div class="form-group full">
-            <label>URL da Capa (Opcional - deixe vazio para ícone automático)</label>
-            <input type="url" id="item-cover" placeholder="https://..." />
+            <label>URL da Capa (Opcional)</label>
+            <input type="url" id="game-cover" placeholder="https://..." />
           </div>
           <div class="form-group full" style="flex-direction:row;justify-content:flex-end;margin-top:6px;">
-            <button type="submit" class="primary-btn">Salvar no Home Menu</button>
+            <button type="submit" class="primary-btn">Adicionar à Prateleira</button>
           </div>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- Modal: Configurações & Tema -->
+  <!-- Modal: Configurações & Temas Animados -->
   <div class="modal-backdrop" id="settings-modal" onclick="closeOnBackdrop(event, 'settings-modal')">
     <div class="modal-window">
       <div class="modal-header">
-        <h2>Configurações & Personalização</h2>
+        <h2>Temas & Configurações</h2>
         <button class="close-btn" onclick="closeModal('settings-modal')">Fechar</button>
       </div>
       <div class="modal-body">
-        <div class="theme-row">
-          <div>
-            <strong>Modo de Aparência</strong>
-            <div style="font-size:12px;color:var(--text-secondary);">Alternar entre tema claro e escuro do Switch</div>
+        <strong>Escolha o Tema (Estático ou Animado)</strong>
+        <div class="theme-card-grid" id="theme-options">
+          <div class="theme-option" data-theme="light" onclick="setTheme('light')">☀️ Claro</div>
+          <div class="theme-option" data-theme="dark" onclick="setTheme('dark')">🌙 Escuro</div>
+          <div class="theme-option" data-theme="theme-aurora" onclick="setTheme('theme-aurora')">🌌 Aurora (Animado)</div>
+          <div class="theme-option" data-theme="theme-synthwave" onclick="setTheme('theme-synthwave')">🌆 Synthwave 3D</div>
+          <div class="theme-option" data-theme="theme-matrix" onclick="setTheme('theme-matrix')">🟩 Cyber Scan</div>
+          <div class="theme-option" data-theme="theme-custom-media" onclick="setTheme('theme-custom-media')">🎞️ GIF / Imagem URL</div>
+        </div>
+
+        <div class="theme-row" id="custom-bg-row">
+          <div style="flex:1;">
+            <strong>Fundo Animado Customizado (URL de GIF ou Imagem)</strong>
+            <div style="font-size:11px;color:var(--text-secondary);margin-bottom:6px;">Cole o link direto de um GIF ou wallpaper para usar de fundo animado</div>
+            <div style="display:flex;gap:8px;">
+              <input type="url" id="custom-bg-input" placeholder="https://media.giphy.com/media/.../giphy.gif" style="flex:1;" />
+              <button class="primary-btn" onclick="saveCustomBg()">Aplicar</button>
+            </div>
           </div>
-          <button class="primary-btn" id="toggle-dark-btn" onclick="toggleDarkMode()">Alternar Dark/Light</button>
         </div>
 
         <div class="theme-row">
           <div>
-            <strong>Cor de Destaque (Joy-Con / Cursor)</strong>
-            <div style="font-size:12px;color:var(--text-secondary);">Define a borda animada e botões principais</div>
+            <strong>Cor de Destaque (Cursor & Bordas)</strong>
+            <div style="font-size:11px;color:var(--text-secondary);">Define a cor do seletor estilo Switch</div>
           </div>
           <div class="swatches" id="color-swatches"></div>
         </div>
 
-        <div style="margin-top:16px;">
-          <strong>Gerenciar Itens Salvos</strong>
+        <div style="margin-top:14px;">
+          <strong>Gerenciar Jogos da Prateleira</strong>
           <div class="manage-list" id="manage-list"></div>
-        </div>
-
-        <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;">
-          <button class="danger-btn" onclick="resetDefaults()">Restaurar Padrões</button>
-          <span style="font-size:11px;color:var(--text-secondary);">Salvo localmente no Safari/iOS</span>
         </div>
       </div>
     </div>
@@ -838,41 +1072,81 @@
       { name: "Pink", hex: "#ec4899" }
     ];
 
-    const DEFAULT_ITEMS = [
-      { id: "1", name: "Manic EMU", console: "EMULATOR", url: "manicemu://", cover: "", emoji: "🕹️" },
-      { id: "2", name: "Delta Emulator", console: "EMULATOR", url: "delta://", cover: "", emoji: "🎮" },
-      { id: "3", name: "RetroArch", console: "EMULATOR", url: "retroarch://", cover: "", emoji: "👾" },
-      { id: "4", name: "Marvel vs. Capcom 2", console: "PSP", url: "shortcuts://run-shortcut?name=MvC2", cover: "", emoji: "🦸" },
-      { id: "5", name: "Pokémon Emerald", console: "GBA", url: "delta://", cover: "", emoji: "🐉" },
-      { id: "6", name: "Gran Turismo 2", console: "PS1", url: "retroarch://", cover: "", emoji: "🏎️" }
+    const THEME_LABELS = {
+      "light": "Claro",
+      "dark": "Escuro",
+      "theme-aurora": "Aurora Animado",
+      "theme-synthwave": "Synthwave 3D",
+      "theme-matrix": "Cyber Scan",
+      "theme-custom-media": "Fundo GIF/URL"
+    };
+
+    const DEFAULT_EMULATORS = [
+      { id: "emu-1", name: "Manic EMU", url: "manicemu://", emoji: "🕹️" },
+      { id: "emu-2", name: "Delta", url: "delta://", emoji: "🎮" },
+      { id: "emu-3", name: "RetroArch", url: "retroarch://", emoji: "👾" }
     ];
 
-    let items = JSON.parse(localStorage.getItem("switchemu_items")) || DEFAULT_ITEMS;
-    let settings = JSON.parse(localStorage.getItem("switchemu_settings")) || {
-      dark: true,
-      accent: "#0ab9e6"
+    // Prateleira principal começa limpa (somente jogos adicionados pelo jogador)
+    let games = JSON.parse(localStorage.getItem("switchemu_games_v2")) || [];
+    let emulators = JSON.parse(localStorage.getItem("switchemu_emus_v2")) || DEFAULT_EMULATORS;
+    let settings = JSON.parse(localStorage.getItem("switchemu_settings_v2")) || {
+      theme: "theme-aurora",
+      accent: "#0ab9e6",
+      customBgUrl: ""
     };
 
     let selectedIndex = 0;
     let currentFilter = "TODOS";
 
     function saveState() {
-      localStorage.setItem("switchemu_items", JSON.stringify(items));
-      localStorage.setItem("switchemu_settings", JSON.stringify(settings));
+      localStorage.setItem("switchemu_games_v2", JSON.stringify(games));
+      localStorage.setItem("switchemu_emus_v2", JSON.stringify(emulators));
+      localStorage.setItem("switchemu_settings_v2", JSON.stringify(settings));
     }
 
     function applyTheme() {
-      document.body.classList.toggle("dark", settings.dark);
+      document.body.className = "";
+      if (settings.theme && settings.theme !== "light") {
+        document.body.classList.add(settings.theme);
+      }
+
+      const bgMedia = document.getElementById("custom-bg-media");
+      if (settings.theme === "theme-custom-media" && settings.customBgUrl) {
+        bgMedia.src = settings.customBgUrl;
+      } else {
+        bgMedia.src = "";
+      }
+
       document.documentElement.style.setProperty("--accent", settings.accent);
       document.documentElement.style.setProperty("--accent-glow", settings.accent + "73");
-      document.getElementById("theme-indicator").textContent = settings.dark ? "Dark Mode" : "Light Mode";
+      document.getElementById("theme-indicator").textContent = THEME_LABELS[settings.theme] || "Tema";
+
+      document.querySelectorAll(".theme-option").forEach(el => {
+        el.classList.toggle("active", el.dataset.theme === settings.theme);
+      });
+
+      document.getElementById("custom-bg-input").value = settings.customBgUrl || "";
       renderSwatches();
     }
 
-    function toggleDarkMode() {
-      settings.dark = !settings.dark;
+    function setTheme(themeName) {
+      settings.theme = themeName;
       saveState();
       applyTheme();
+    }
+
+    function saveCustomBg() {
+      const url = document.getElementById("custom-bg-input").value.trim();
+      if (!url) {
+        showToast("Cole a URL de um GIF ou imagem primeiro!");
+        return;
+      }
+      settings.customBgUrl = url;
+      settings.theme = "theme-custom-media";
+      saveState();
+      applyTheme();
+      showToast("Fundo animado aplicado!");
     }
 
     function setAccent(hex) {
@@ -901,15 +1175,15 @@
       setTimeout(() => toast.classList.remove("show"), 2200);
     }
 
-    function launchItem(item) {
-      if (!item) return;
-      if (navigator.clipboard && item.url) {
-        navigator.clipboard.writeText(item.url).catch(() => {});
+    function launchLink(name, url) {
+      if (!url) return;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).catch(() => {});
       }
-      showToast("Iniciando: " + item.name);
+      showToast("Iniciando: " + name);
       setTimeout(() => {
-        window.location.href = item.url;
-      }, 250);
+        window.location.href = url;
+      }, 220);
     }
 
     function selectTile(idx) {
@@ -921,44 +1195,44 @@
         activeTile.classList.add("selected");
         activeTile.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }
-      const item = items[idx];
-      if (item) {
-        document.getElementById("active-title").textContent = item.name;
-        document.getElementById("active-console").textContent = item.console;
+      const game = games[idx];
+      if (game) {
+        document.getElementById("active-title").textContent = game.name;
+        document.getElementById("active-console").textContent = game.console;
       } else {
-        document.getElementById("active-title").textContent = "Nenhum item selecionado";
-        document.getElementById("active-console").textContent = "HUB";
+        document.getElementById("active-title").textContent = "Adicione seu primeiro jogo no +";
+        document.getElementById("active-console").textContent = "PRATELEIRA";
       }
     }
 
     function renderCarousel() {
       const track = document.getElementById("carousel");
       track.innerHTML = "";
-      document.getElementById("item-counter").textContent = `${items.length} ${items.length === 1 ? "item" : "itens"}`;
+      document.getElementById("item-counter").textContent = `${games.length} ${games.length === 1 ? "jogo" : "jogos"}`;
 
-      items.forEach((item, idx) => {
+      games.forEach((game, idx) => {
         const card = document.createElement("div");
         card.className = "tile" + (idx === selectedIndex ? " selected" : "");
         card.dataset.idx = idx;
 
-        if (item.cover) {
+        if (game.cover) {
           card.innerHTML = `
-            <span class="tile-badge">${item.console}</span>
-            <img src="${item.cover}" alt="${item.name}" onerror="this.style.display='none'" />
+            <span class="tile-badge">${game.console}</span>
+            <img src="${game.cover}" alt="${game.name}" onerror="this.style.display='none'" />
           `;
         } else {
           card.innerHTML = `
-            <span class="tile-badge">${item.console}</span>
+            <span class="tile-badge">${game.console}</span>
             <div class="tile-fallback">
-              <div class="tile-icon-emoji">${item.emoji || "🎮"}</div>
-              <div class="tile-name-fallback">${item.name}</div>
+              <div class="tile-icon-emoji">${game.emoji || "🎮"}</div>
+              <div class="tile-name-fallback">${game.name}</div>
             </div>
           `;
         }
 
         card.onclick = () => {
           if (selectedIndex === idx) {
-            launchItem(item);
+            launchLink(game.name, game.url);
           } else {
             selectTile(idx);
           }
@@ -967,21 +1241,64 @@
         track.appendChild(card);
       });
 
-      // Card final de Adicionar Rápido
+      // Slot "+" para o jogador adicionar seus jogos
       const addCard = document.createElement("div");
-      addCard.className = "tile tile-add";
-      addCard.innerHTML = `<span>+</span><p>Adicionar</p>`;
+      addCard.className = "tile tile-add" + (games.length === 0 ? " selected" : "");
+      addCard.innerHTML = `<span>+</span><p>Adicionar Jogo</p>`;
       addCard.onclick = () => openModal("add-modal");
       track.appendChild(addCard);
 
-      if (items.length > 0) {
-        selectTile(Math.min(selectedIndex, items.length - 1));
+      if (games.length > 0) {
+        selectTile(Math.min(selectedIndex, games.length - 1));
+      } else {
+        document.getElementById("active-title").textContent = "Nenhum jogo na prateleira — toque em + para adicionar";
+        document.getElementById("active-console").textContent = "VAZIO";
       }
     }
 
+    function renderEmulators() {
+      const grid = document.getElementById("emulators-grid");
+      grid.innerHTML = "";
+      emulators.forEach((emu, idx) => {
+        const card = document.createElement("div");
+        card.className = "lib-card";
+        card.innerHTML = `
+          <div class="lib-thumb">${emu.emoji || "🕹️"}</div>
+          <div class="lib-info">
+            <div class="lib-title">${emu.name}</div>
+            <div class="lib-sub">${emu.url}</div>
+          </div>
+        `;
+        card.onclick = () => {
+          closeModal("emulators-modal");
+          launchLink(emu.name, emu.url);
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function handleAddEmulator(e) {
+      e.preventDefault();
+      const name = document.getElementById("emu-name").value.trim();
+      const url = document.getElementById("emu-url").value.trim();
+      emulators.push({ id: "emu-" + Date.now(), name, url, emoji: "🕹️" });
+      saveState();
+      renderEmulators();
+      e.target.reset();
+      showToast("Emulador adicionado!");
+    }
+
     function renderLibrary() {
-      const consoles = ["TODOS", ...new Set(items.map(i => i.console))];
+      const grid = document.getElementById("library-grid");
       const filterBar = document.getElementById("filter-bar");
+
+      if (games.length === 0) {
+        filterBar.innerHTML = "";
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Você ainda não adicionou nenhum jogo. Toque no botão <strong>+</strong> para cadastrar seus jogos.</div>`;
+        return;
+      }
+
+      const consoles = ["TODOS", ...new Set(games.map(g => g.console))];
       filterBar.innerHTML = "";
       consoles.forEach(c => {
         const chip = document.createElement("button");
@@ -994,25 +1311,24 @@
         filterBar.appendChild(chip);
       });
 
-      const grid = document.getElementById("library-grid");
       grid.innerHTML = "";
-      const filtered = currentFilter === "TODOS" ? items : items.filter(i => i.console === currentFilter);
+      const filtered = currentFilter === "TODOS" ? games : games.filter(g => g.console === currentFilter);
 
-      filtered.forEach(item => {
+      filtered.forEach(game => {
         const card = document.createElement("div");
         card.className = "lib-card";
         card.innerHTML = `
           <div class="lib-thumb">
-            ${item.cover ? `<img src="${item.cover}" alt="${item.name}">` : (item.emoji || "🎮")}
+            ${game.cover ? `<img src="${game.cover}" alt="${game.name}">` : (game.emoji || "🎮")}
           </div>
           <div class="lib-info">
-            <div class="lib-title">${item.name}</div>
-            <div class="lib-sub">${item.console}</div>
+            <div class="lib-title">${game.name}</div>
+            <div class="lib-sub">${game.console}</div>
           </div>
         `;
         card.onclick = () => {
           closeModal("library-modal");
-          launchItem(item);
+          launchLink(game.name, game.url);
         };
         grid.appendChild(card);
       });
@@ -1021,33 +1337,37 @@
     function renderManageList() {
       const list = document.getElementById("manage-list");
       list.innerHTML = "";
-      items.forEach((item, idx) => {
+      if (games.length === 0) {
+        list.innerHTML = `<div style="font-size:12px;color:var(--text-secondary);">Nenhum jogo salvo ainda.</div>`;
+        return;
+      }
+      games.forEach((game, idx) => {
         const row = document.createElement("div");
         row.className = "manage-item";
         row.innerHTML = `
           <div>
-            <strong>${item.name}</strong> <span style="color:var(--text-secondary);font-size:11px;">(${item.console})</span>
-            <div style="font-size:11px;color:var(--text-secondary);">${item.url}</div>
+            <strong>${game.name}</strong> <span style="color:var(--text-secondary);font-size:11px;">(${game.console})</span>
+            <div style="font-size:11px;color:var(--text-secondary);">${game.url}</div>
           </div>
-          <button class="danger-btn" onclick="deleteItem(${idx})">Remover</button>
+          <button class="danger-btn" onclick="deleteGame(${idx})">Remover</button>
         `;
         list.appendChild(row);
       });
     }
 
-    function handleAddItem(e) {
+    function handleAddGame(e) {
       e.preventDefault();
-      const name = document.getElementById("item-name").value.trim();
-      const consoleType = document.getElementById("item-console").value;
-      const url = document.getElementById("item-url").value.trim();
-      const cover = document.getElementById("item-cover").value.trim();
+      const name = document.getElementById("game-name").value.trim();
+      const consoleType = document.getElementById("game-console").value;
+      const url = document.getElementById("game-url").value.trim();
+      const cover = document.getElementById("game-cover").value.trim();
 
       const emojiMap = {
-        EMULATOR: "🕹️", PS1: "💿", PS2: "📀", PSP: "📱",
-        N64: "🧊", NDS: "📖", "3DS": "🕶️", GBA: "👾", SNES: "🎮"
+        PSP: "📱", PS1: "💿", PS2: "📀", N64: "🧊",
+        NDS: "📖", "3DS": "🕶️", GBA: "👾", SNES: "🎮", ARCADE: "🕹️"
       };
 
-      items.push({
+      games.push({
         id: Date.now().toString(),
         name,
         console: consoleType,
@@ -1060,26 +1380,19 @@
       renderCarousel();
       document.getElementById("add-form").reset();
       closeModal("add-modal");
-      selectTile(items.length - 1);
-      showToast("Adicionado ao Home Menu!");
+      selectTile(games.length - 1);
+      showToast("Jogo adicionado à prateleira!");
     }
 
-    function deleteItem(idx) {
-      items.splice(idx, 1);
+    function deleteGame(idx) {
+      games.splice(idx, 1);
       saveState();
       renderCarousel();
       renderManageList();
-    }
-
-    function resetDefaults() {
-      items = [...DEFAULT_ITEMS];
-      saveState();
-      renderCarousel();
-      renderManageList();
-      showToast("Lista padrão restaurada!");
     }
 
     function openModal(id) {
+      if (id === "emulators-modal") renderEmulators();
       if (id === "library-modal") renderLibrary();
       if (id === "settings-modal") renderManageList();
       document.getElementById(id).classList.add("open");
@@ -1104,7 +1417,6 @@
       }, 600);
     }
 
-    // Suporte a teclado ou controle Bluetooth (Gamepad / Setas)
     window.addEventListener("keydown", (e) => {
       if (document.querySelector(".modal-backdrop.open")) {
         if (e.key === "Escape") {
@@ -1112,22 +1424,23 @@
         }
         return;
       }
+      if (games.length === 0) return;
       if (e.key === "ArrowRight") {
-        selectTile(Math.min(selectedIndex + 1, items.length - 1));
+        selectTile(Math.min(selectedIndex + 1, games.length - 1));
       } else if (e.key === "ArrowLeft") {
         selectTile(Math.max(selectedIndex - 1, 0));
       } else if (e.key === "Enter") {
-        launchItem(items[selectedIndex]);
+        const g = games[selectedIndex];
+        if (g) launchLink(g.name, g.url);
       } else if (e.key.toLowerCase() === "y") {
-        const item = items[selectedIndex];
-        if (item && navigator.clipboard) {
-          navigator.clipboard.writeText(item.url);
-          showToast("Link copiado: " + item.url);
+        const g = games[selectedIndex];
+        if (g && navigator.clipboard) {
+          navigator.clipboard.writeText(g.url);
+          showToast("Link copiado: " + g.url);
         }
       }
     });
 
-    // Relógio ao vivo
     function updateClock() {
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, "0");
