@@ -1,0 +1,13 @@
+# SwitchEmu Hub (iOS PWA 16:9)
+
+## Como instalar no iPhone como um aplicativo nativo:
+
+1. **Hospede gratuitamente (levando 1 minuto):**
+   - Crie uma conta gratuita no **GitHub** ou **Netlify Drop** (`app.netlify.com/drop`).
+   - Arraste a pasta descompactada (contendo `index.html` e `manifest.json`) para lá.
+2. **Adicione à Tela de Início no iPhone:**
+   - Abra o link gerado no **Safari** do iPhone.
+   - Toque no ícone **Compartilhar** (quadrado com seta para cima) -> **Adicionar à Tela de Início**.
+3. **Como configurar os links das ROMs:**
+   - No app **Atalhos** da Apple, crie um atalho simples para abrir seu jogo no emulador (ex: nome do atalho `MvC2`).
+   - No Hub, toque no botão **+** e cole: `shortcuts://run-shortcut?name=MvC2` (ou o URL scheme direto do emulador, como `delta://` ou `manicemu://`).

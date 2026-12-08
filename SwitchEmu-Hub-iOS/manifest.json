@@ -1,0 +1,10 @@
+{
+  "name": "SwitchEmu Hub",
+  "short_name": "SwitchEmu",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#1f1f1f",
+  "theme_color": "#0ab9e6",
+  "icons": []
+}
